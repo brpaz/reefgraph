@@ -26,7 +26,7 @@ jobs:
       - name: Run cargo clippy
         run: cargo clippy --all -- -D warnings
 
-      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
+      - uses: taiki-e/install-action@9f78f439ff4ba5688fff80825994fe9316579347 # v2.90.17
         with:
           tool: cargo-deny
 
@@ -157,7 +157,7 @@ jobs:
           subject-path: ${{ steps.version.outputs.bundle }}
 
       - name: Upload Flatpak artifact to release
-        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         with:
           files: |
             ${{ steps.version.outputs.bundle }}
@@ -283,7 +283,7 @@ jobs:
           name: reefgraph-rpm
 
       - name: Upload packages to the release
-        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         with:
           files: |
             *.deb
