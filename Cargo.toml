@@ -9,7 +9,7 @@ lto = true
 
 [dependencies]
 cairo-rs = { version = "0.22", features = ["png", "svg", "v1_16"] }
-gettext-rs = { version = "0.8", features = ["gettext-system"] }
+gettext-rs = { version = "0.9", features = ["gettext-system"] }
 adw = { version = "0.9", package = "libadwaita", features = ["v1_8"] }
 gtk = { version = "0.11", package = "gtk4", features = ["v4_20"] }
 sourceview5 = "0.11"
