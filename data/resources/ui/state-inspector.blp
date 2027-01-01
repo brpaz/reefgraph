@@ -12,7 +12,9 @@ template $ReefgraphStateInspector: Adw.Bin {
       child: Adw.PreferencesPage {
         Adw.PreferencesGroup {
           title: _("State Diagram");
-          description: _("Drag from a state's handles to add a transition. Double-click a state or transition to edit its text.");
+          description: _(
+            "Drag from a state's handles to add a transition. Double-click a state or transition to edit its text."
+          );
 
           Adw.ComboRow direction_row {
             title: _("Direction");

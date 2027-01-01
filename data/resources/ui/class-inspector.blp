@@ -12,7 +12,9 @@ template $ReefgraphClassInspector: Adw.Bin {
       child: Adw.PreferencesPage {
         Adw.PreferencesGroup {
           title: _("Class Diagram");
-          description: _("Drag from a class's handles to relate it to another. Double-click a member to edit it, for example: +deposit(amount) bool or -int balance$.");
+          description: _(
+            "Drag from a class's handles to relate it to another. Double-click a member to edit it, for example: +deposit(amount) bool or -int balance$."
+          );
 
           Adw.ComboRow direction_row {
             title: _("Direction");

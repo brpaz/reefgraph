@@ -1,4 +1,77 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>brpaz/renovate-config"]
+  "extends": [
+    "github>brpaz/renovate-config",
+    "customManagers:githubActionsVersions"
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "blueprint-compiler in the Flatpak manifests",
+      "managerFilePatterns": [
+        "/^build-aux\\/[^/]+\\.json$/"
+      ],
+      "matchStrings": [
+        "\"url\": \"https://gitlab\\.gnome\\.org/(?<depName>GNOME/blueprint-compiler)\",\\s*\"tag\": \"(?<currentValue>[^\"]+)\""
+      ],
+      "datasourceTemplate": "gitlab-tags",
+      "registryUrlTemplate": "https://gitlab.gnome.org"
+    },
+    {
+      "customType": "regex",
+      "description": "GNOME runtime of the Flatpak builds",
+      "managerFilePatterns": [
+        "/^build-aux\\/[^/]+\\.json$/",
+        "/^Taskfile\\.yml$/",
+        "/^\\.github\\/workflows\\/ci\\.yml$/"
+      ],
+      "matchStrings": [
+        "\"runtime-version\": \"(?<currentValue>\\d+)\"",
+        "flatpak-github-actions:gnome-(?<currentValue>\\d+)",
+        "org\\.gnome\\.(?:Sdk|Platform)//(?<currentValue>\\d+)"
+      ],
+      "depNameTemplate": "ghcr.io/flathub-infra/flatpak-github-actions",
+      "datasourceTemplate": "docker",
+      "extractVersionTemplate": "^gnome-(?<version>\\d+)$"
+    },
+    {
+      "customType": "regex",
+      "description": "nfpm with the checksum of its release asset",
+      "managerFilePatterns": [
+        "/^\\.github\\/actions\\/setup-nfpm\\/action\\.yml$/"
+      ],
+      "matchStrings": [
+        "# renovate-asset: depName=(?<depName>\\S+)\\s+NFPM_VERSION: (?<currentValue>\\S+)\\s+NFPM_SHA256: (?<currentDigest>[0-9a-f]{64})"
+      ],
+      "datasourceTemplate": "github-release-attachments"
+    },
+    {
+      "customType": "regex",
+      "description": "Generator of the Flatpak crate sources",
+      "managerFilePatterns": [
+        "/^build-aux\\/cargo-sources\\.sh$/"
+      ],
+      "matchStrings": [
+        "currentValue=(?<currentValue>\\S+)\\ncommit=(?<currentDigest>[0-9a-f]{40})"
+      ],
+      "depNameTemplate": "https://github.com/flatpak/flatpak-builder-tools",
+      "datasourceTemplate": "git-refs"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "The SDK extensions follow the GNOME runtime",
+      "matchPackageNames": [
+        "ghcr.io/flathub-infra/flatpak-github-actions"
+      ],
+      "prBodyNotes": [
+        "Update the `org.freedesktop.Sdk.Extension` versions in the Flatpak manifests and the Taskfile to match."
+      ]
+    },
+    {
+      "description": "The .deb is built on the oldest Ubuntu release that has the libraries, so that it runs on newer ones",
+      "matchDepNames": ["ubuntu"],
+      "enabled": false
+    }
+  ]
 }

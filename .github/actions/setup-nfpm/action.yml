@@ -1,11 +1,5 @@
 name: Setup nfpm
-description: Download the nfpm release binary into /usr/local/bin.
-
-inputs:
-  version:
-    description: nfpm version, without the leading "v".
-    required: false
-    default: "2.48.0"
+description: Install the nfpm release binary.
 
 runs:
   using: composite
@@ -13,7 +7,11 @@ runs:
     - name: Install nfpm
       shell: bash
       env:
-        NFPM_VERSION: ${{ inputs.version }}
+        # renovate-asset: depName=goreleaser/nfpm
+        NFPM_VERSION: v2.49.2
+        NFPM_SHA256: 494554fc9105c0bcea5c5e8e6cb9b4ac155ff5b22f27501c9e9e8d8803ca1c15
       run: |
-        curl -sSfL "https://github.com/goreleaser/nfpm/releases/download/v${NFPM_VERSION}/nfpm_${NFPM_VERSION}_Linux_x86_64.tar.gz" \
-          | tar -xz -C /usr/local/bin nfpm
+        curl -sSfL -o "$RUNNER_TEMP/nfpm.tar.gz" \
+          "https://github.com/goreleaser/nfpm/releases/download/${NFPM_VERSION}/nfpm_${NFPM_VERSION#v}_Linux_x86_64.tar.gz"
+        echo "$NFPM_SHA256  $RUNNER_TEMP/nfpm.tar.gz" | sha256sum --check
+        tar -xzf "$RUNNER_TEMP/nfpm.tar.gz" -C /usr/local/bin nfpm

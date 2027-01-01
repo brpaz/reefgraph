@@ -56,7 +56,7 @@ else
   profile = ''
   version_suffix = ''
   application_id = base_id
-  cargo_release_option = ['--release']
+  cargo_release_option = ['--release', '--locked']
   rust_target = 'release'
 endif
 
@@ -88,12 +88,15 @@ devenv_env.set(
 
 meson.add_devenv(devenv_env)
 
-# Required if you run dist though
-find_program('cargo-vendor-filterer', required: false)
 meson.add_dist_script(
   'build-aux/dist-vendor.sh',
   cargo_home,
   cargo_target,
+)
+
+install_data(
+  'THIRD_PARTY_NOTICES.md',
+  install_dir: datadir / 'licenses' / meson.project_name(),
 )
 
 subdir('data')
@@ -120,6 +123,8 @@ test(
   cargo,
   args: [
     'test',
+    '--manifest-path',
+    meson.project_source_root() / 'Cargo.toml',
     cargo_release_option,
     '--all-targets',
     '--all-features',

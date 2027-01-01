@@ -3,24 +3,28 @@
 {
   # https://devenv.sh/packages/
   packages = with pkgs; [
-    commitlint-rs
-    go-task
-    lefthook
-    meson
-    ninja
-    flatpak-builder
-    cmake
-    glib
-    gtk4
-    libadwaita
-    gtksourceview5
+    actionlint
+    appstream
     blueprint-compiler
     cargo-deny
-    gitleaks
+    commitlint-rs
     desktop-file-utils
-    appstream
-    pkg-config
+    flatpak-builder
+    gettext
+    gitleaks
+    glib
+    go-task
+    gtk4
+    gtksourceview5
+    jq
+    lefthook
+    libadwaita
+    meson
     nfpm
+    ninja
+    pkg-config
+    uv
+    zizmor
   ];
 
   # https://devenv.sh/languages/
@@ -29,35 +33,12 @@
     toolchainFile = ./rust-toolchain.toml;
   };
 
-  # https://devenv.sh/languages/
-  # languages.rust.enable = true;
-
-  # https://devenv.sh/processes/
-  # processes.dev.exec = "${lib.getExe pkgs.watchexec} -n -- ls -la";
-
-  # https://devenv.sh/services/
-  # services.postgres.enable = true;
-
-  # https://devenv.sh/scripts/
-
-  # https://devenv.sh/basics/
   enterShell = ''
     lefthook install
   '';
 
-  # https://devenv.sh/tasks/
-  # tasks = {
-  #   "myproj:setup".exec = "mytool build";
-  #   "devenv:enterShell".after = [ "myproj:setup" ];
-  # };
-
-  # https://devenv.sh/tests/
   enterTest = ''
-    cargo test --all
+    meson setup _build -Dprofile=development
+    meson test -C _build --print-errorlogs
   '';
-
-  # https://devenv.sh/git-hooks/
-  # git-hooks.hooks.shellcheck.enable = true;
-
-  # See full reference at https://devenv.sh/reference/options/
 }
