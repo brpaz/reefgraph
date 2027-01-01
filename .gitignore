@@ -1,16 +1,27 @@
 /target/
 /_build/
+/_build-release/
 /_install/
-*.deb
-*.rpm
 /build/
 /builddir/
-/build-aux/app
-.flatpak-builder
-*.ui.in~
+/vendor/
+
+# Packages
+*.deb
+*.rpm
+*.flatpak
+.flatpak-builder/
+.flatpak/
+/flatpak-build/
+/repo/
+
 *.ui~
-/.flatpak/
-/vendor
+__pycache__/
+
+# Env files
+.env
+.env.*
+!.env.example
 
 # Devenv
 .devenv*
@@ -20,8 +31,12 @@ devenv.local.yaml
 # direnv
 .direnv
 
-repo
-flatpak-build
-flatpak-build-prod
-flatpak
-*.flatpak
+# Security reports
+*.sarif
+
+# Logs
+*.log
+
+# macOS
+.DS_Store
+build-aux/cargo-sources.json

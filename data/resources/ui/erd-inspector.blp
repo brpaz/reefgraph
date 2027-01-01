@@ -12,7 +12,9 @@ template $ReefgraphErdInspector: Adw.Bin {
       child: Adw.PreferencesPage {
         Adw.PreferencesGroup {
           title: _("Entity Relationship Diagram");
-          description: _("Drag from an entity's handles to relate it to another. Double-click an attribute to edit it as text, for example: int id PK \"comment\".");
+          description: _(
+            "Drag from an entity's handles to relate it to another. Double-click an attribute to edit it as text, for example: int id PK \"comment\"."
+          );
 
           Adw.ComboRow direction_row {
             title: _("Direction");

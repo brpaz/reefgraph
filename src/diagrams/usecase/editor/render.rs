@@ -93,7 +93,7 @@ pub fn draw_frame(cr: &cairo::Context, rect: &Rect, colors: &Colors) -> Result<(
 fn direction(from: Point, to: Point) -> Option<(f64, f64)> {
     let (dx, dy) = (to.x - from.x, to.y - from.y);
     let len = dx.hypot(dy);
-    (len > 0.0).then(|| (dx / len, dy / len))
+    (len > 0.0).then_some((dx / len, dy / len))
 }
 
 /// Marker drawn at a relationship end.

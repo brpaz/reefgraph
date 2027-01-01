@@ -1,17 +1,14 @@
-#
-#  Refer for explanation to following link:
-#  https://github.com/evilmartians/lefthook/blob/master/docs/# configuration.md
-#
+# yaml-language-server: $schema=https://json.schemastore.org/lefthook.json
 pre-commit:
   parallel: true
   commands:
     format:
-      glob: "src/*.rs"
+      glob: "*.rs"
       run: cargo fmt --all
       stage_fixed: true
     lint:
-      glob: "src/*.rs"
-      run: cargo clippy --allow-dirty --fix --all-targets --all-features -- -D warnings
+      glob: "*.rs"
+      run: cargo clippy --fix --allow-dirty --allow-staged --all-targets --all-features -- -D warnings
       stage_fixed: true
     test:
       run: cargo test --all
@@ -19,8 +16,11 @@ pre-commit:
       glob: "*.blp"
       run: blueprint-compiler format --fix {staged_files}
       stage_fixed: true
+    workflows:
+      glob: ".github/workflows/*.{yml,yaml}"
+      run: actionlint {staged_files} && zizmor {staged_files}
     secrets:
-      run: gitleaks git --staged --redact --no-banner
+      run: gitleaks git --pre-commit --staged --redact --no-banner
 pre-push:
   commands:
     commitlint:

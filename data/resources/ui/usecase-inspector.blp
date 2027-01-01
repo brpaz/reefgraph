@@ -12,7 +12,9 @@ template $ReefgraphUseCaseInspector: Adw.Bin {
       child: Adw.PreferencesPage {
         Adw.PreferencesGroup {
           title: _("Use Case Diagram");
-          description: _("Drag from an actor or use case's handles to relate it to another. Double-click an element to rename it.");
+          description: _(
+            "Drag from an actor or use case's handles to relate it to another. Double-click an element to rename it."
+          );
 
           Adw.ComboRow direction_row {
             title: _("Direction");

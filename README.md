@@ -3,7 +3,7 @@
 > Visual WYSIWYG editor for Mermaid diagrams for Linux. Built with GTK, Rust and LibAdwaita.
 
 [![CI](https://img.shields.io/github/actions/workflow/status/brpaz/reefgraph/ci.yml?branch=main&label=CI&logo=github&style=for-the-badge)](https://github.com/brpaz/reefgraph/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=for-the-badge)](LICENSE.md)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=for-the-badge)](LICENSE)
 [![Flatpak](https://img.shields.io/badge/flatpak-ready-4A90D9?style=for-the-badge&logo=flatpak&logoColor=white)](https://flatpak.org)
 [![Vibe coded](https://img.shields.io/badge/vibe%20coded-Claude%20Opus%205.5-D97757?style=for-the-badge&logo=claude&logoColor=white)](#reefgraph)
 
@@ -23,7 +23,7 @@
   </tr>
 </table>
 
-## Features
+## ✨ Features
 
 - Edit diagrams on a canvas: drag shapes from a palette, link them by dragging, edit text in place.
 - Diagram types: flowchart, sequence, state, class, entity relationship, C4, use case and mindmap.
@@ -33,7 +33,7 @@
 - Start a diagram from Mermaid text on the clipboard.
 - Export as SVG or PNG.
 
-## Install
+## 🚀 Getting started
 
 Download the package for your system from the [latest release](https://github.com/brpaz/reefgraph/releases/latest):
 
@@ -42,7 +42,7 @@ Download the package for your system from the [latest release](https://github.co
 flatpak install --user ./dev.brunopaz.Reefgraph-*-x86_64.flatpak
 flatpak run dev.brunopaz.Reefgraph
 
-# Debian/Ubuntu
+# Ubuntu 26.04 or newer
 sudo apt install ./reefgraph_*_amd64.deb
 
 # Fedora
@@ -56,7 +56,7 @@ sha256sum --check reefgraph_*_amd64.deb.sha256
 gh attestation verify reefgraph_*_amd64.deb --repo brpaz/reefgraph
 ```
 
-## Build from Source
+### Build from source
 
 ```bash
 git clone https://github.com/brpaz/reefgraph
@@ -66,16 +66,32 @@ task run
 
 Full prerequisites, running tests, building the Flatpak/`.deb`/`.rpm`, and the Taskfile reference: [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Contributing
+## 🤝 Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md).
+All contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). Report vulnerabilities as described in [SECURITY.md](SECURITY.md).
 
-## Contributors
+## 🫶 Support
 
-<a href="https://github.com/brpaz/reefgraph/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=brpaz/reefgraph" alt="Contributors" />
-</a>
+If this project is useful to you, you can help by:
 
-## License
+- Giving it a ⭐ on GitHub
+- [Reporting bugs and suggesting features](https://github.com/brpaz/reefgraph/issues)
+- [Contributing a pull request](CONTRIBUTING.md)
+- Sponsoring its development
 
-This repo is MIT licensed. See [LICENSE.md](LICENSE.md).
+<div align="center">
+
+[![Sponsor on GitHub](https://img.shields.io/badge/Sponsor-db61a2?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/brpaz)
+[![Buy Me A Coffee](https://img.shields.io/badge/Buy_Me_A_Coffee-ffdd00?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://www.buymeacoffee.com/Z1Bu6asGV)
+
+</div>
+
+## 📃 License
+
+This project is licensed under the MIT license - see the [LICENSE](LICENSE) file for details.
+
+## 📩 Contact
+
+- **Email:** [oss@brunopaz.dev](mailto:oss@brunopaz.dev)
+- **Issues:** [GitHub Issues](https://github.com/brpaz/reefgraph/issues)
+- **Source:** [https://github.com/brpaz/reefgraph](https://github.com/brpaz/reefgraph)
