@@ -1,3 +1,5 @@
+mod document;
+
 use std::cell::{Cell, RefCell};
 use std::time::Duration;
 
@@ -12,13 +14,13 @@ use crate::app::config::{APP_ID, PROFILE};
 use crate::app::export::{self, ExportError, ImageFormat};
 use crate::app::new_diagram;
 use crate::app::palette::Palette;
+use crate::app::recovery;
 use crate::canvas::box_canvas::BoxCanvas;
 use crate::canvas::interaction::Navigable;
 use crate::diagrams::flowchart::{self, NodeShape};
 use crate::diagrams::{self, Diagram, DiagramKind, ForCanvas};
 use crate::diagrams::{c4, class, erd, mindmap, sequence, state, usecase};
-use crate::shared::labels;
-use crate::shared::markdown::{self, Embedding};
+use crate::shared::markdown::Embedding;
 
 /// Pause after the last keystroke before the source is re-parsed.
 const PARSE_DELAY: Duration = Duration::from_millis(300);
@@ -87,6 +89,11 @@ mod imp {
         /// not parsed back into the canvas.
         pub syncing: Cell<bool>,
         pub pending_parse: RefCell<Option<glib::SourceId>>,
+        /// Version of `file` that the source was read from or written to.
+        pub etag: RefCell<Option<glib::GString>>,
+        pub pending_snapshot: RefCell<Option<glib::SourceId>>,
+        /// Whether the recovery snapshot on disk is of the current document.
+        pub has_snapshot: Cell<bool>,
     }
 
     impl Default for ReefgraphApplicationWindow {
@@ -123,6 +130,9 @@ mod imp {
                 dirty: Cell::new(false),
                 syncing: Cell::new(false),
                 pending_parse: RefCell::default(),
+                etag: RefCell::default(),
+                pending_snapshot: RefCell::default(),
+                has_snapshot: Cell::new(false),
             }
         }
     }
@@ -168,6 +178,13 @@ mod imp {
             obj.connect_components();
             obj.show_kind(DiagramKind::Flowchart);
             obj.load_text(DiagramKind::Flowchart.sample(), None);
+            if let Some(snapshot) = recovery::read(&document::snapshot_path()) {
+                glib::spawn_future_local(glib::clone!(
+                    #[weak]
+                    obj,
+                    async move { obj.offer_recovery(snapshot).await }
+                ));
+            }
         }
     }
 
@@ -180,6 +197,7 @@ mod imp {
                 tracing::warn!(error = %err, "failed to save window state");
             }
             if !self.dirty.get() {
+                obj.clear_recovery();
                 return self.parent_close_request();
             }
             glib::spawn_future_local(glib::clone!(
@@ -534,7 +552,7 @@ impl ReefgraphApplicationWindow {
         if imp.syncing.get() {
             return;
         }
-        self.set_dirty(true);
+        self.mark_edited();
         self.cancel_pending_parse();
         let id = glib::timeout_add_local_once(
             PARSE_DELAY,
@@ -660,277 +678,7 @@ impl ReefgraphApplicationWindow {
                 .iter_at_offset(cursor.min(imp.buffer.char_count())),
         );
         imp.error_banner.set_revealed(false);
-        self.set_dirty(true);
-    }
-
-    // ----- Documents --------------------------------------------------------
-
-    fn load_text(&self, text: &str, file: Option<gio::File>) {
-        let imp = self.imp();
-        self.cancel_pending_parse();
-        imp.syncing.set(true);
-        imp.buffer.set_enable_undo(false);
-        imp.buffer.set_text(text);
-        imp.buffer.set_enable_undo(true);
-        imp.buffer.place_cursor(&imp.buffer.start_iter());
-        imp.syncing.set(false);
-
-        match self.parse_source(text) {
-            Some(diagram) => self.load_diagram(diagram),
-            None => imp.flowchart_canvas.load_chart(Default::default()),
-        }
-        imp.file.replace(file);
-        imp.embedding.replace(None);
-        imp.dirty.set(false);
-        self.update_title();
-    }
-
-    fn load_embedding(&self, embedding: Embedding, file: gio::File) {
-        self.load_text(&embedding.source(), Some(file));
-        self.imp().embedding.replace(Some(embedding));
-    }
-
-    pub async fn load_file(&self, file: &gio::File) {
-        let text = match file.load_contents_future().await {
-            Ok((bytes, _)) => String::from_utf8(bytes.to_vec()).ok(),
-            Err(err) => {
-                tracing::error!(error = %err, "failed to read diagram");
-                None
-            }
-        };
-        let Some(text) = text else {
-            return self.toast(&gettext("Could not open the file"));
-        };
-        let is_markdown = file
-            .basename()
-            .is_some_and(|name| markdown::is_markdown_name(&name.to_string_lossy()));
-        if is_markdown {
-            self.open_markdown(text, file.clone()).await;
-        } else {
-            self.load_text(&text, Some(file.clone()));
-        }
-    }
-
-    /// Opens a Mermaid block of a Markdown document, asking which one when
-    /// there are several.
-    async fn open_markdown(&self, text: String, file: gio::File) {
-        let mut blocks = markdown::mermaid_blocks(&text);
-        let index = match blocks.len() {
-            0 => return self.toast(&gettext("The file has no Mermaid diagrams")),
-            1 => 0,
-            _ => match self.choose_block(&text, &blocks).await {
-                Some(index) => index,
-                None => return,
-            },
-        };
-        let block = blocks.swap_remove(index);
-        self.load_embedding(Embedding::new(text, block), file);
-    }
-
-    async fn choose_block(&self, text: &str, blocks: &[markdown::MermaidBlock]) -> Option<usize> {
-        let list = gtk::ListBox::builder()
-            .selection_mode(gtk::SelectionMode::None)
-            .css_classes(["boxed-list"])
-            .build();
-        for block in blocks {
-            let source = block.source(text);
-            let title = match diagrams::parse(&source) {
-                Ok(diagram) => labels::diagram_kind(diagram.kind()),
-                Err(_) => crate::shared::syntax::split_source(&source)
-                    .map(|s| s.keyword().to_owned())
-                    .unwrap_or_default(),
-            };
-            let row = adw::ActionRow::builder()
-                .title(glib::markup_escape_text(&title))
-                .subtitle(gettext("Line {}").replace("{}", &block.line.to_string()))
-                .activatable(true)
-                .build();
-            row.add_suffix(&gtk::Image::from_icon_name("go-next-symbolic"));
-            list.append(&row);
-        }
-
-        let dialog = adw::AlertDialog::new(
-            Some(&gettext("Choose a Diagram")),
-            Some(&gettext("The file has several Mermaid diagrams.")),
-        );
-        dialog.set_extra_child(Some(&list));
-        dialog.add_response("cancel", &gettext("_Cancel"));
-        dialog.set_close_response("cancel");
-
-        let chosen = std::rc::Rc::new(Cell::new(None));
-        list.connect_row_activated(glib::clone!(
-            #[weak]
-            dialog,
-            #[strong]
-            chosen,
-            move |_, row| {
-                chosen.set(usize::try_from(row.index()).ok());
-                dialog.close();
-            }
-        ));
-        dialog.choose_future(Some(self)).await;
-        chosen.get()
-    }
-
-    fn spawn_new_document(&self, source: &str) {
-        let win = self.clone();
-        let source = source.to_owned();
-        glib::spawn_future_local(async move {
-            if win.confirm_discard().await {
-                win.load_text(&source, None);
-            }
-        });
-    }
-
-    async fn open(&self) {
-        if !self.confirm_discard().await {
-            return;
-        }
-        let dialog = gtk::FileDialog::builder()
-            .title(gettext("Open Diagram"))
-            .modal(true)
-            .filters(&file_filters())
-            .build();
-        match dialog.open_future(Some(self)).await {
-            Ok(file) => self.load_file(&file).await,
-            Err(err) => log_dialog_error(&err),
-        }
-    }
-
-    /// Saves to the current file, asking for one first if needed. Returns
-    /// whether the document was saved.
-    async fn save(&self) -> bool {
-        let file = self.imp().file.borrow().clone();
-        match file {
-            Some(file) => self.write_file(&file).await,
-            None => self.save_as().await,
-        }
-    }
-
-    async fn save_as(&self) -> bool {
-        let initial_name = self
-            .imp()
-            .file
-            .borrow()
-            .as_ref()
-            .and_then(|f| f.basename())
-            .map(|p| p.display().to_string())
-            .unwrap_or_else(|| format!("{}.mmd", gettext("diagram")));
-        let filters = file_filters();
-        let dialog = gtk::FileDialog::builder()
-            .title(gettext("Save Diagram"))
-            .modal(true)
-            .initial_name(initial_name)
-            .filters(&filters)
-            .build();
-        if self.imp().embedding.borrow().is_some() {
-            dialog.set_default_filter(filters.item(MARKDOWN_FILTER).and_downcast_ref());
-        }
-        match dialog.save_future(Some(self)).await {
-            Ok(file) => self.write_file(&file).await,
-            Err(err) => {
-                log_dialog_error(&err);
-                false
-            }
-        }
-    }
-
-    /// Writes the source, or, to a Markdown file, the Markdown document with
-    /// the source in place of the block being edited. Saving to any other
-    /// file writes the source alone and leaves the Markdown document behind.
-    async fn write_file(&self, file: &gio::File) -> bool {
-        let imp = self.imp();
-        let source = self.source_text();
-        let to_markdown = file
-            .basename()
-            .is_some_and(|name| markdown::is_markdown_name(&name.to_string_lossy()));
-        let contents = match imp.embedding.borrow_mut().as_mut() {
-            Some(embedding) if to_markdown => embedding.replace(&source).to_owned(),
-            _ => source,
-        }
-        .into_bytes();
-        let result = file
-            .replace_contents_future(
-                contents,
-                None,
-                false,
-                gio::FileCreateFlags::REPLACE_DESTINATION,
-            )
-            .await;
-        match result {
-            Ok(_) => {
-                if !to_markdown {
-                    imp.embedding.replace(None);
-                }
-                imp.file.replace(Some(file.clone()));
-                imp.dirty.set(false);
-                self.update_title();
-                true
-            }
-            Err((_, err)) => {
-                tracing::error!(error = %err, "failed to save diagram");
-                self.toast(&gettext("Could not save the file"));
-                false
-            }
-        }
-    }
-
-    /// Asks what to do with unsaved changes. Returns whether the caller may
-    /// discard the current document.
-    pub(crate) async fn confirm_discard(&self) -> bool {
-        if !self.imp().dirty.get() {
-            return true;
-        }
-        let dialog = adw::AlertDialog::new(
-            Some(&gettext("Save Changes?")),
-            Some(&gettext(
-                "The diagram has unsaved changes. Changes which are not saved will be permanently lost.",
-            )),
-        );
-        dialog.add_responses(&[
-            ("cancel", &gettext("_Cancel")),
-            ("discard", &gettext("_Discard")),
-            ("save", &gettext("_Save")),
-        ]);
-        dialog.set_response_appearance("discard", adw::ResponseAppearance::Destructive);
-        dialog.set_response_appearance("save", adw::ResponseAppearance::Suggested);
-        dialog.set_default_response(Some("save"));
-        dialog.set_close_response("cancel");
-        match dialog.choose_future(Some(self)).await.as_str() {
-            "discard" => true,
-            "save" => self.save().await,
-            _ => false,
-        }
-    }
-
-    fn set_dirty(&self, dirty: bool) {
-        if self.imp().dirty.replace(dirty) != dirty {
-            self.update_title();
-        }
-    }
-
-    fn update_title(&self) {
-        let imp = self.imp();
-        let file = imp.file.borrow();
-        let name = file
-            .as_ref()
-            .and_then(|f| f.basename())
-            .map(|p| p.display().to_string())
-            .unwrap_or_else(|| gettext("Untitled Diagram"));
-        let title = if imp.dirty.get() {
-            format!("• {name}")
-        } else {
-            name
-        };
-        let folder = file
-            .as_ref()
-            .and_then(|f| f.parent())
-            .and_then(|p| p.path())
-            .map(|p| p.display().to_string())
-            .unwrap_or_default();
-        imp.window_title.set_title(&title);
-        imp.window_title.set_subtitle(&folder);
-        self.set_title(Some(&title));
+        self.mark_edited();
     }
 
     /// Copies the Mermaid source to the clipboard without the comments this
@@ -1030,28 +778,6 @@ fn zoom_canvas(canvas: &impl Navigable, zoom_in: bool) {
     } else {
         canvas.zoom_out();
     }
-}
-
-/// Position of the Markdown filter in `file_filters`.
-const MARKDOWN_FILTER: u32 = 1;
-
-fn file_filters() -> gio::ListStore {
-    let mermaid = gtk::FileFilter::new();
-    mermaid.set_name(Some(&gettext("Mermaid Diagrams")));
-    mermaid.add_suffix("mmd");
-    mermaid.add_suffix("mermaid");
-    let markdown = gtk::FileFilter::new();
-    markdown.set_name(Some(&gettext("Markdown Documents")));
-    markdown.add_suffix("md");
-    markdown.add_suffix("markdown");
-    let all = gtk::FileFilter::new();
-    all.set_name(Some(&gettext("All Files")));
-    all.add_pattern("*");
-    let filters = gio::ListStore::new::<gtk::FileFilter>();
-    filters.append(&mermaid);
-    filters.append(&markdown);
-    filters.append(&all);
-    filters
 }
 
 fn image_filters() -> gio::ListStore {

@@ -51,6 +51,11 @@ impl Embedding {
         self.block.source(&self.markdown)
     }
 
+    /// Line of the opening fence of the edited block.
+    pub fn line(&self) -> usize {
+        self.block.line
+    }
+
     /// Replaces the block contents with `source` and returns the whole
     /// document. The fences grow when a line of `source` would otherwise
     /// close the block; the rest of the Markdown is kept byte for byte.
