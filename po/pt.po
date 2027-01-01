@@ -1,0 +1,983 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: reefgraph\n"
+"Language: pt\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: data/dev.brunopaz.Reefgraph.desktop.in.in:2
+#: data/dev.brunopaz.Reefgraph.metainfo.xml.in.in:6
+msgid "Reefgraph"
+msgstr "Reefgraph"
+
+#. FIXME Set the project summary
+#: data/dev.brunopaz.Reefgraph.desktop.in.in:4
+#: data/dev.brunopaz.Reefgraph.metainfo.xml.in.in:7
+msgid "Draw Mermaid diagrams"
+msgstr "Desenhar diagramas Mermaid"
+
+#. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
+#: data/dev.brunopaz.Reefgraph.desktop.in.in:10
+msgid "Mermaid;Diagram;Flowchart;UML;"
+msgstr "Mermaid;Diagrama;Fluxograma;UML;"
+
+#: data/dev.brunopaz.Reefgraph.gschema.xml.in:6
+msgid "Window width"
+msgstr "Largura da janela"
+
+#: data/dev.brunopaz.Reefgraph.gschema.xml.in:10
+msgid "Window height"
+msgstr "Altura da janela"
+
+#: data/dev.brunopaz.Reefgraph.gschema.xml.in:14
+msgid "Window maximized state"
+msgstr "Estado de maximização da janela"
+
+#: data/dev.brunopaz.Reefgraph.metainfo.xml.in.in:9
+msgid ""
+"Draw flowcharts, sequence, state, class, entity relationship, C4 and use "
+"case diagrams and mindmaps by dragging shapes on a canvas, while Reefgraph "
+"keeps the Mermaid source in sync next to it."
+msgstr "Desenhe fluxogramas, diagramas de sequência, estado, classes, entidade-relação, C4 e casos de utilização e mapas mentais arrastando formas numa tela, enquanto o Reefgraph mantém o código Mermaid sincronizado ao lado."
+
+#: data/dev.brunopaz.Reefgraph.metainfo.xml.in.in:14
+msgid ""
+"Files stay plain Mermaid, so they render anywhere Mermaid does. Diagrams "
+"inside Markdown documents can be edited in place, and images can be exported "
+"as SVG or PNG."
+msgstr "Os ficheiros continuam a ser Mermaid simples, pelo que são apresentados em qualquer lugar que suporte Mermaid. Os diagramas em documentos Markdown podem ser editados diretamente e exportados como imagens SVG ou PNG."
+
+#: data/dev.brunopaz.Reefgraph.metainfo.xml.in.in:22
+msgid "Editing a flowchart next to its Mermaid source"
+msgstr "Edição de um fluxograma junto ao código Mermaid"
+
+#: data/dev.brunopaz.Reefgraph.metainfo.xml.in.in:26
+msgid "Class diagram"
+msgstr "Diagrama de classes"
+
+#: data/dev.brunopaz.Reefgraph.metainfo.xml.in.in:30
+#: data/resources/ui/mindmap-inspector.blp:14
+msgid "Mindmap"
+msgstr "Mapa mental"
+
+#: data/dev.brunopaz.Reefgraph.metainfo.xml.in.in:37
+msgid "mermaid"
+msgstr "mermaid"
+
+#: data/dev.brunopaz.Reefgraph.metainfo.xml.in.in:38 src/app/window.rs:702
+#: src/app/window/document.rs:174
+msgid "diagram"
+msgstr "diagrama"
+
+#: data/dev.brunopaz.Reefgraph.metainfo.xml.in.in:39
+msgid "flowchart"
+msgstr "fluxograma"
+
+#: data/dev.brunopaz.Reefgraph.metainfo.xml.in.in:40
+msgid "uml"
+msgstr "uml"
+
+#: data/resources/ui/c4-inspector.blp:14
+msgid "C4 Diagram"
+msgstr "Diagrama C4"
+
+#: data/resources/ui/c4-inspector.blp:16
+msgid ""
+"Drag from an element's handles to relate it to another. Double-click an "
+"element's technology or description to edit it."
+msgstr "Arraste a partir das pegas de um elemento para o relacionar com outro. Faça duplo clique na tecnologia ou descrição de um elemento para a editar."
+
+#: data/resources/ui/c4-inspector.blp:20
+msgid "View"
+msgstr "Vista"
+
+#: data/resources/ui/c4-inspector.blp:24
+#: data/resources/ui/sequence-inspector.blp:20
+#: src/diagrams/usecase/editor/inspector.rs:412
+msgid "Title"
+msgstr "Título"
+
+#: data/resources/ui/c4-inspector.blp:29
+#: data/resources/ui/class-inspector.blp:24
+#: data/resources/ui/erd-inspector.blp:24
+#: data/resources/ui/flowchart-inspector.blp:22
+#: data/resources/ui/state-inspector.blp:24
+#: data/resources/ui/usecase-inspector.blp:24
+msgid "Auto Layout"
+msgstr "Disposição automática"
+
+#: data/resources/ui/c4-inspector.blp:30
+#: data/resources/ui/class-inspector.blp:25
+#: data/resources/ui/erd-inspector.blp:25
+#: data/resources/ui/flowchart-inspector.blp:23
+#: data/resources/ui/state-inspector.blp:25
+#: data/resources/ui/usecase-inspector.blp:25
+msgid "Discard manual positions"
+msgstr "Descartar posições manuais"
+
+#: data/resources/ui/c4-inspector.blp:35
+#: data/resources/ui/class-inspector.blp:30
+#: data/resources/ui/erd-inspector.blp:30
+#: data/resources/ui/flowchart-inspector.blp:28
+#: data/resources/ui/state-inspector.blp:30
+#: data/resources/ui/usecase-inspector.blp:30
+msgid "Arrange"
+msgstr "Organizar"
+
+#: data/resources/ui/c4-inspector.blp:42
+msgid "Boundaries"
+msgstr "Fronteiras"
+
+#: data/resources/ui/c4-inspector.blp:43
+msgid "Frames drawn around the elements placed in them"
+msgstr "Molduras desenhadas à volta dos elementos nelas colocados"
+
+#: data/resources/ui/c4-inspector.blp:47
+msgid "Add Boundary"
+msgstr "Adicionar fronteira"
+
+#: data/resources/ui/c4-inspector.blp:63
+#: data/resources/ui/usecase-inspector.blp:58
+msgid "Element"
+msgstr "Elemento"
+
+#: data/resources/ui/c4-inspector.blp:66
+#: src/diagrams/c4/editor/inspector.rs:526
+msgid "Alias"
+msgstr "Alias"
+
+#: data/resources/ui/c4-inspector.blp:71
+#: data/resources/ui/class-inspector.blp:46
+#: data/resources/ui/erd-inspector.blp:46
+#: data/resources/ui/state-inspector.blp:44
+#: src/diagrams/c4/editor/inspector.rs:505
+msgid "Name"
+msgstr "Nome"
+
+#: data/resources/ui/c4-inspector.blp:76
+#: data/resources/ui/sequence-inspector.blp:49
+#: data/resources/ui/sequence-inspector.blp:165
+#: src/diagrams/c4/editor/inspector.rs:552
+msgid "Kind"
+msgstr "Tipo"
+
+#: data/resources/ui/c4-inspector.blp:80
+#: data/resources/ui/flowchart-inspector.blp:54
+#: data/resources/ui/mindmap-inspector.blp:35
+msgid "Shape"
+msgstr "Forma"
+
+#: data/resources/ui/c4-inspector.blp:84
+msgid "External"
+msgstr "Externo"
+
+#: data/resources/ui/c4-inspector.blp:85
+msgid "Outside the scope of the diagram"
+msgstr "Fora do âmbito do diagrama"
+
+#: data/resources/ui/c4-inspector.blp:89 data/resources/ui/c4-inspector.blp:130
+msgid "Technology"
+msgstr "Tecnologia"
+
+#: data/resources/ui/c4-inspector.blp:94
+#: data/resources/ui/state-inspector.blp:49
+msgid "Description"
+msgstr "Descrição"
+
+#: data/resources/ui/c4-inspector.blp:99
+msgid "Boundary"
+msgstr "Fronteira"
+
+#: data/resources/ui/c4-inspector.blp:105
+#: data/resources/ui/usecase-inspector.blp:81
+msgid "Delete Element"
+msgstr "Eliminar elemento"
+
+#: data/resources/ui/c4-inspector.blp:122
+#: data/resources/ui/erd-inspector.blp:90
+#: data/resources/ui/usecase-inspector.blp:98
+msgid "Relationship"
+msgstr "Relação"
+
+#: data/resources/ui/c4-inspector.blp:125
+#: data/resources/ui/class-inspector.blp:103
+#: data/resources/ui/erd-inspector.blp:93
+#: data/resources/ui/flowchart-inspector.blp:44
+#: data/resources/ui/flowchart-inspector.blp:80
+#: data/resources/ui/sequence-inspector.blp:39
+#: data/resources/ui/sequence-inspector.blp:169
+#: data/resources/ui/sequence-inspector.blp:213
+#: data/resources/ui/state-inspector.blp:80
+#: data/resources/ui/usecase-inspector.blp:66
+#: data/resources/ui/usecase-inspector.blp:105
+msgid "Label"
+msgstr "Etiqueta"
+
+#: data/resources/ui/c4-inspector.blp:135
+#: data/resources/ui/class-inspector.blp:108
+#: data/resources/ui/erd-inspector.blp:98
+#: data/resources/ui/sequence-inspector.blp:80
+#: data/resources/ui/state-inspector.blp:85
+#: data/resources/ui/usecase-inspector.blp:110
+msgid "From"
+msgstr "De"
+
+#: data/resources/ui/c4-inspector.blp:139
+#: data/resources/ui/class-inspector.blp:121
+#: data/resources/ui/erd-inspector.blp:106
+#: data/resources/ui/sequence-inspector.blp:84
+#: data/resources/ui/state-inspector.blp:89
+#: data/resources/ui/usecase-inspector.blp:114
+msgid "To"
+msgstr "Para"
+
+#: data/resources/ui/c4-inspector.blp:143
+msgid "Both Directions"
+msgstr "Ambos os sentidos"
+
+#: data/resources/ui/c4-inspector.blp:147
+#: data/resources/ui/c4-inspector.blp:153
+#: data/resources/ui/class-inspector.blp:139
+#: data/resources/ui/class-inspector.blp:145
+#: data/resources/ui/erd-inspector.blp:119
+#: data/resources/ui/erd-inspector.blp:125
+#: data/resources/ui/flowchart-inspector.blp:97
+#: data/resources/ui/flowchart-inspector.blp:103
+msgid "Reverse Direction"
+msgstr "Inverter sentido"
+
+#: data/resources/ui/c4-inspector.blp:165
+#: data/resources/ui/erd-inspector.blp:137
+#: data/resources/ui/usecase-inspector.blp:120
+msgid "Delete Relationship"
+msgstr "Eliminar relação"
+
+#: data/resources/ui/class-inspector.blp:14
+msgid "Class Diagram"
+msgstr "Diagrama de classes"
+
+#: data/resources/ui/class-inspector.blp:16
+msgid ""
+"Drag from a class's handles to relate it to another. Double-click a member "
+"to edit it, for example: +deposit(amount) bool or -int balance$."
+msgstr "Arraste a partir das pegas de uma classe para a relacionar com outra. Faça duplo clique num membro para o editar, por exemplo: +deposit(amount) bool ou -int balance$."
+
+#: data/resources/ui/class-inspector.blp:20
+#: data/resources/ui/erd-inspector.blp:20
+#: data/resources/ui/flowchart-inspector.blp:18
+#: data/resources/ui/state-inspector.blp:20
+#: data/resources/ui/usecase-inspector.blp:20
+msgid "Direction"
+msgstr "Direção"
+
+#: data/resources/ui/class-inspector.blp:43 src/diagrams/class/editor/mod.rs:53
+msgid "Class"
+msgstr "Classe"
+
+#: data/resources/ui/class-inspector.blp:51
+#: data/resources/ui/erd-inspector.blp:51
+msgid "Display Name"
+msgstr "Nome a apresentar"
+
+#: data/resources/ui/class-inspector.blp:56
+msgid "Type Parameters"
+msgstr "Parâmetros de tipo"
+
+#: data/resources/ui/class-inspector.blp:61
+msgid "Stereotypes (comma separated)"
+msgstr "Estereótipos (separados por vírgulas)"
+
+#: data/resources/ui/class-inspector.blp:67
+msgid "Members"
+msgstr "Membros"
+
+#: data/resources/ui/class-inspector.blp:68
+msgid "Methods contain parentheses. End with $ for static, * for abstract."
+msgstr "Os métodos têm parênteses. Termine com $ para estático, * para abstrato."
+
+#: data/resources/ui/class-inspector.blp:72
+msgid "Add Member"
+msgstr "Adicionar membro"
+
+#: data/resources/ui/class-inspector.blp:83
+msgid "Delete Class"
+msgstr "Eliminar classe"
+
+#: data/resources/ui/class-inspector.blp:100
+msgid "Relation"
+msgstr "Relação"
+
+#: data/resources/ui/class-inspector.blp:112
+msgid "From End"
+msgstr "Extremidade de origem"
+
+#: data/resources/ui/class-inspector.blp:116
+#: data/resources/ui/erd-inspector.blp:102
+msgid "From Cardinality"
+msgstr "Cardinalidade de origem"
+
+#: data/resources/ui/class-inspector.blp:125
+msgid "To End"
+msgstr "Extremidade de destino"
+
+#: data/resources/ui/class-inspector.blp:129
+#: data/resources/ui/erd-inspector.blp:110
+msgid "To Cardinality"
+msgstr "Cardinalidade de destino"
+
+#: data/resources/ui/class-inspector.blp:134
+msgid "Dashed Line"
+msgstr "Linha tracejada"
+
+#: data/resources/ui/class-inspector.blp:135
+msgid "Dependency or realization"
+msgstr "Dependência ou realização"
+
+#: data/resources/ui/class-inspector.blp:157
+msgid "Delete Relation"
+msgstr "Eliminar relação"
+
+#: data/resources/ui/erd-inspector.blp:14
+msgid "Entity Relationship Diagram"
+msgstr "Diagrama entidade-relação"
+
+#: data/resources/ui/erd-inspector.blp:16
+msgid ""
+"Drag from an entity's handles to relate it to another. Double-click an "
+"attribute to edit it as text, for example: int id PK \"comment\"."
+msgstr "Arraste a partir das pegas de uma entidade para a relacionar com outra. Faça duplo clique num atributo para o editar como texto, por exemplo: int id PK \"comentário\"."
+
+#: data/resources/ui/erd-inspector.blp:43 src/diagrams/erd/editor/mod.rs:52
+msgid "Entity"
+msgstr "Entidade"
+
+#: data/resources/ui/erd-inspector.blp:57
+msgid "Attributes"
+msgstr "Atributos"
+
+#: data/resources/ui/erd-inspector.blp:58
+msgid "type name [PK, FK, UK] [\"comment\"]"
+msgstr "tipo nome [PK, FK, UK] [\"comentário\"]"
+
+#: data/resources/ui/erd-inspector.blp:62
+msgid "Add Attribute"
+msgstr "Adicionar atributo"
+
+#: data/resources/ui/erd-inspector.blp:73
+msgid "Delete Entity"
+msgstr "Eliminar entidade"
+
+#: data/resources/ui/erd-inspector.blp:114
+msgid "Identifying"
+msgstr "Identificadora"
+
+#: data/resources/ui/erd-inspector.blp:115
+msgid "Drawn as a solid line"
+msgstr "Desenhada como linha contínua"
+
+#: data/resources/ui/flowchart-inspector.blp:14
+msgid "Diagram"
+msgstr "Diagrama"
+
+#: data/resources/ui/flowchart-inspector.blp:15
+msgid ""
+"Drag shapes onto the canvas, then drag from a node's handles to connect it."
+msgstr "Arraste formas para a tela e depois arraste a partir das pegas de um nó para o ligar."
+
+#: data/resources/ui/flowchart-inspector.blp:41
+#: data/resources/ui/mindmap-inspector.blp:27
+msgid "Node"
+msgstr "Nó"
+
+#: data/resources/ui/flowchart-inspector.blp:49
+#: data/resources/ui/sequence-inspector.blp:44
+#: data/resources/ui/usecase-inspector.blp:61
+#: src/diagrams/usecase/editor/inspector.rs:437
+msgid "Id"
+msgstr "Id"
+
+#: data/resources/ui/flowchart-inspector.blp:60
+#: data/resources/ui/mindmap-inspector.blp:57
+msgid "Delete Node"
+msgstr "Eliminar nó"
+
+#: data/resources/ui/flowchart-inspector.blp:77
+msgid "Link"
+msgstr "Ligação"
+
+#: data/resources/ui/flowchart-inspector.blp:85
+#: data/resources/ui/sequence-inspector.blp:88
+msgid "Line"
+msgstr "Linha"
+
+#: data/resources/ui/flowchart-inspector.blp:89
+msgid "Start"
+msgstr "Início"
+
+#: data/resources/ui/flowchart-inspector.blp:93
+msgid "End"
+msgstr "Fim"
+
+#: data/resources/ui/flowchart-inspector.blp:115
+msgid "Delete Link"
+msgstr "Eliminar ligação"
+
+#: data/resources/ui/mindmap-inspector.blp:16
+msgid ""
+"Select a node and click the + below it to add a child. Drag from a node's "
+"handle onto another node to move it there. Double-click a node to edit its "
+"text. The layout follows the tree."
+msgstr "Selecione um nó e clique no + por baixo para adicionar um filho. Arraste a pega de um nó para outro nó para o mover. Faça duplo clique num nó para editar o texto. A disposição segue a árvore."
+
+#: data/resources/ui/mindmap-inspector.blp:30
+#: data/resources/ui/sequence-inspector.blp:75
+#: data/resources/ui/sequence-inspector.blp:126
+msgid "Text"
+msgstr "Texto"
+
+#: data/resources/ui/mindmap-inspector.blp:39
+#: data/resources/ui/mindmap-inspector.blp:45
+msgid "Add Child"
+msgstr "Adicionar filho"
+
+#: data/resources/ui/mindmap-inspector.blp:58
+msgid "Deletes the node and everything below it"
+msgstr "Elimina o nó e tudo o que está abaixo"
+
+#: data/resources/ui/sequence-inspector.blp:14
+msgid "Sequence Diagram"
+msgstr "Diagrama de sequência"
+
+#: data/resources/ui/sequence-inspector.blp:16
+msgid ""
+"Drag from one lifeline to another to add a message. Drag participants "
+"sideways and rows up or down to reorder them."
+msgstr "Arraste de uma linha de vida para outra para adicionar uma mensagem. Arraste os participantes para os lados e as linhas para cima ou para baixo para os reordenar."
+
+#: data/resources/ui/sequence-inspector.blp:25
+msgid "Number Messages"
+msgstr "Numerar mensagens"
+
+#: data/resources/ui/sequence-inspector.blp:36
+#: data/resources/ui/sequence-inspector.blp:135
+#: data/resources/ui/sequence-inspector.blp:240
+msgid "Participant"
+msgstr "Participante"
+
+#: data/resources/ui/sequence-inspector.blp:55
+msgid "Delete Participant"
+msgstr "Eliminar participante"
+
+#: data/resources/ui/sequence-inspector.blp:72
+msgid "Message"
+msgstr "Mensagem"
+
+#: data/resources/ui/sequence-inspector.blp:92
+msgid "Arrow"
+msgstr "Seta"
+
+#: data/resources/ui/sequence-inspector.blp:96
+msgid "Activate Receiver"
+msgstr "Ativar recetor"
+
+#: data/resources/ui/sequence-inspector.blp:100
+msgid "Deactivate Sender"
+msgstr "Desativar emissor"
+
+#: data/resources/ui/sequence-inspector.blp:106
+msgid "Delete Message"
+msgstr "Eliminar mensagem"
+
+#: data/resources/ui/sequence-inspector.blp:123
+#: src/diagrams/sequence/editor/mod.rs:24
+msgid "Note"
+msgstr "Nota"
+
+#: data/resources/ui/sequence-inspector.blp:131
+msgid "Placement"
+msgstr "Posição"
+
+#: data/resources/ui/sequence-inspector.blp:139
+msgid "Span To"
+msgstr "Estender até"
+
+#: data/resources/ui/sequence-inspector.blp:145
+msgid "Delete Note"
+msgstr "Eliminar nota"
+
+#: data/resources/ui/sequence-inspector.blp:162
+msgid "Block"
+msgstr "Bloco"
+
+#: data/resources/ui/sequence-inspector.blp:174
+#: data/resources/ui/sequence-inspector.blp:180
+msgid "Add Branch"
+msgstr "Adicionar ramo"
+
+#: data/resources/ui/sequence-inspector.blp:192
+msgid "Remove Block"
+msgstr "Remover bloco"
+
+#: data/resources/ui/sequence-inspector.blp:193
+msgid "Remove the block and keep its contents"
+msgstr "Remover o bloco e manter o conteúdo"
+
+#: data/resources/ui/sequence-inspector.blp:210
+msgid "Branch"
+msgstr "Ramo"
+
+#: data/resources/ui/sequence-inspector.blp:220
+msgid "Remove Branch"
+msgstr "Remover ramo"
+
+#: data/resources/ui/sequence-inspector.blp:237
+msgid "Activation"
+msgstr "Ativação"
+
+#: data/resources/ui/sequence-inspector.blp:244
+msgid "Starts Activation"
+msgstr "Inicia ativação"
+
+#: data/resources/ui/sequence-inspector.blp:250
+msgid "Delete"
+msgstr "Eliminar"
+
+#: data/resources/ui/shortcuts.blp:6
+msgctxt "shortcut window"
+msgid "General"
+msgstr "Geral"
+
+#: data/resources/ui/shortcuts.blp:9
+msgctxt "shortcut window"
+msgid "New Diagram"
+msgstr "Novo diagrama"
+
+#: data/resources/ui/shortcuts.blp:14
+msgctxt "shortcut window"
+msgid "Open"
+msgstr "Abrir"
+
+#: data/resources/ui/shortcuts.blp:19
+msgctxt "shortcut window"
+msgid "Save"
+msgstr "Guardar"
+
+#: data/resources/ui/shortcuts.blp:24
+msgctxt "shortcut window"
+msgid "Save As"
+msgstr "Guardar como"
+
+#: data/resources/ui/shortcuts.blp:29
+msgctxt "shortcut window"
+msgid "Export Image"
+msgstr "Exportar imagem"
+
+#: data/resources/ui/shortcuts.blp:34
+msgctxt "shortcut window"
+msgid "Copy Mermaid Source"
+msgstr "Copiar código Mermaid"
+
+#: data/resources/ui/shortcuts.blp:39
+msgctxt "shortcut window"
+msgid "Show Shortcuts"
+msgstr "Mostrar atalhos"
+
+#: data/resources/ui/shortcuts.blp:44
+msgctxt "shortcut window"
+msgid "Close Window"
+msgstr "Fechar janela"
+
+#: data/resources/ui/shortcuts.blp:49
+msgctxt "shortcut window"
+msgid "Quit"
+msgstr "Sair"
+
+#: data/resources/ui/shortcuts.blp:55
+msgctxt "shortcut window"
+msgid "Canvas"
+msgstr "Tela"
+
+#: data/resources/ui/shortcuts.blp:58
+msgctxt "shortcut window"
+msgid "Edit Label"
+msgstr "Editar etiqueta"
+
+#: data/resources/ui/shortcuts.blp:63
+msgctxt "shortcut window"
+msgid "Delete Selection"
+msgstr "Eliminar seleção"
+
+#: data/resources/ui/shortcuts.blp:68
+msgctxt "shortcut window"
+msgid "Copy Selection"
+msgstr "Copiar seleção"
+
+#: data/resources/ui/shortcuts.blp:73
+msgctxt "shortcut window"
+msgid "Paste Copy"
+msgstr "Colar cópia"
+
+#: data/resources/ui/shortcuts.blp:78
+msgctxt "shortcut window"
+msgid "Undo"
+msgstr "Anular"
+
+#: data/resources/ui/shortcuts.blp:83
+msgctxt "shortcut window"
+msgid "Redo"
+msgstr "Refazer"
+
+#: data/resources/ui/shortcuts.blp:88
+msgctxt "shortcut window"
+msgid "Zoom In"
+msgstr "Ampliar"
+
+#: data/resources/ui/shortcuts.blp:93
+msgctxt "shortcut window"
+msgid "Zoom Out"
+msgstr "Reduzir"
+
+#: data/resources/ui/shortcuts.blp:98
+msgctxt "shortcut window"
+msgid "Reset Zoom"
+msgstr "Repor ampliação"
+
+#: data/resources/ui/shortcuts.blp:103
+msgctxt "shortcut window"
+msgid "Clear Selection"
+msgstr "Limpar seleção"
+
+#: data/resources/ui/state-inspector.blp:14
+msgid "State Diagram"
+msgstr "Diagrama de estados"
+
+#: data/resources/ui/state-inspector.blp:16
+msgid ""
+"Drag from a state's handles to add a transition. Double-click a state or "
+"transition to edit its text."
+msgstr "Arraste a partir das pegas de um estado para adicionar uma transição. Faça duplo clique num estado ou transição para editar o texto."
+
+#: data/resources/ui/state-inspector.blp:54
+#: data/resources/ui/usecase-inspector.blp:71
+#: data/resources/ui/usecase-inspector.blp:101
+msgid "Type"
+msgstr "Tipo"
+
+#: data/resources/ui/state-inspector.blp:60
+msgid "Delete State"
+msgstr "Eliminar estado"
+
+#: data/resources/ui/state-inspector.blp:77
+msgid "Transition"
+msgstr "Transição"
+
+#: data/resources/ui/state-inspector.blp:95
+msgid "Delete Transition"
+msgstr "Eliminar transição"
+
+#: data/resources/ui/usecase-inspector.blp:14
+msgid "Use Case Diagram"
+msgstr "Diagrama de casos de utilização"
+
+#: data/resources/ui/usecase-inspector.blp:16
+msgid ""
+"Drag from an actor or use case's handles to relate it to another. Double-"
+"click an element to rename it."
+msgstr "Arraste a partir das pegas de um ator ou caso de utilização para o relacionar com outro. Faça duplo clique num elemento para lhe mudar o nome."
+
+#: data/resources/ui/usecase-inspector.blp:37
+msgid "System Boundaries"
+msgstr "Fronteiras do sistema"
+
+#: data/resources/ui/usecase-inspector.blp:38
+msgid "A boundary is drawn around the elements placed in it."
+msgstr "É desenhada uma fronteira à volta dos elementos nela colocados."
+
+#: data/resources/ui/usecase-inspector.blp:42
+msgid "Add System Boundary"
+msgstr "Adicionar fronteira do sistema"
+
+#: data/resources/ui/usecase-inspector.blp:75
+msgid "System Boundary"
+msgstr "Fronteira do sistema"
+
+#: data/resources/ui/window.blp:26
+msgid "Shapes"
+msgstr "Formas"
+
+#: data/resources/ui/window.blp:39
+msgid "Toggle Shapes"
+msgstr "Mostrar ou ocultar formas"
+
+#: data/resources/ui/window.blp:46 src/app/new_diagram.rs:58
+msgid "New Diagram"
+msgstr "Novo diagrama"
+
+#: data/resources/ui/window.blp:53
+msgid "Open"
+msgstr "Abrir"
+
+#: data/resources/ui/window.blp:60
+msgid "Save"
+msgstr "Guardar"
+
+#: data/resources/ui/window.blp:67
+msgid "Copy Mermaid Source"
+msgstr "Copiar código Mermaid"
+
+#: data/resources/ui/window.blp:77
+msgid "Main Menu"
+msgstr "Menu principal"
+
+#: data/resources/ui/window.blp:84
+msgid "Toggle Properties and Source"
+msgstr "Mostrar ou ocultar propriedades e código"
+
+#: data/resources/ui/window.blp:96
+msgid "Undo"
+msgstr "Anular"
+
+#: data/resources/ui/window.blp:102
+msgid "Redo"
+msgstr "Refazer"
+
+#: data/resources/ui/window.blp:182
+msgid "Zoom Out"
+msgstr "Reduzir"
+
+#: data/resources/ui/window.blp:188
+msgid "Fit to Window"
+msgstr "Ajustar à janela"
+
+#: data/resources/ui/window.blp:194
+msgid "Zoom In"
+msgstr "Ampliar"
+
+#: data/resources/ui/window.blp:282
+msgid "_New Diagram…"
+msgstr "_Novo diagrama…"
+
+#: data/resources/ui/window.blp:287
+msgid "_Open…"
+msgstr "_Abrir…"
+
+#: data/resources/ui/window.blp:292
+msgid "Save _As…"
+msgstr "Guardar _como…"
+
+#: data/resources/ui/window.blp:297
+msgid "_Export Image…"
+msgstr "_Exportar imagem…"
+
+#: data/resources/ui/window.blp:304
+msgid "_Keyboard Shortcuts"
+msgstr "Atalhos de _teclado"
+
+#: data/resources/ui/window.blp:309
+msgid "_About Reefgraph"
+msgstr "_Sobre o Reefgraph"
+
+#: src/app/application.rs:134
+msgid "translator-credits"
+msgstr ""
+
+#: src/diagrams/c4/editor/inspector.rs:120
+#: src/diagrams/sequence/editor/inspector.rs:509
+#: src/diagrams/usecase/editor/inspector.rs:332
+msgid "None"
+msgstr "Nenhum"
+
+#: src/diagrams/c4/editor/inspector.rs:491
+msgid "Delete Boundary"
+msgstr "Eliminar fronteira"
+
+#: src/diagrams/c4/editor/inspector.rs:580
+msgid "Inside"
+msgstr "Dentro de"
+
+#: src/diagrams/class/editor/inspector.rs:141
+#: src/diagrams/erd/editor/inspector.rs:133
+#: src/diagrams/state/editor/inspector.rs:141
+#: src/diagrams/usecase/editor/inspector.rs:147
+msgid "Default"
+msgstr "Predefinição"
+
+#: src/diagrams/class/editor/inspector.rs:399
+msgid "Method"
+msgstr "Método"
+
+#: src/diagrams/class/editor/inspector.rs:401
+msgid "Attribute"
+msgstr "Atributo"
+
+#: src/diagrams/class/editor/inspector.rs:410
+msgid "Delete Member"
+msgstr "Eliminar membro"
+
+#: src/diagrams/class/editor/mod.rs:54
+msgid "Interface"
+msgstr "Interface"
+
+#: src/diagrams/class/editor/mod.rs:55
+msgid "Abstract Class"
+msgstr "Classe abstrata"
+
+#: src/diagrams/class/editor/mod.rs:56
+msgid "Enumeration"
+msgstr "Enumeração"
+
+#: src/diagrams/erd/editor/inspector.rs:374
+msgid "Delete Attribute"
+msgstr "Eliminar atributo"
+
+#: src/diagrams/erd/editor/mod.rs:53
+msgid "Entity with Id"
+msgstr "Entidade com Id"
+
+#: src/diagrams/usecase/editor/inspector.rs:398
+msgid "Delete System Boundary"
+msgstr "Eliminar fronteira do sistema"
+
+#: src/diagrams/mindmap/editor/diagram.rs:24
+msgid "New idea"
+msgstr "Nova ideia"
+
+#: src/app/new_diagram.rs:43
+msgid "From Clipboard"
+msgstr "Da área de transferência"
+
+#: src/app/new_diagram.rs:45
+msgid "Empty Diagram"
+msgstr "Diagrama vazio"
+
+#: src/app/new_diagram.rs:96
+msgid "The clipboard has no supported Mermaid diagram"
+msgstr "A área de transferência não tem nenhum diagrama Mermaid suportado"
+
+#: src/app/window.rs:689
+msgid "Mermaid source copied"
+msgstr "Código Mermaid copiado"
+
+#: src/app/window.rs:704
+msgid "Export Image"
+msgstr "Exportar imagem"
+
+#: src/app/window.rs:728
+msgid "The diagram is empty"
+msgstr "O diagrama está vazio"
+
+#: src/app/window.rs:731 src/app/window.rs:746
+msgid "Could not export the image"
+msgstr "Não foi possível exportar a imagem"
+
+#: src/app/window.rs:743
+msgid "Image exported"
+msgstr "Imagem exportada"
+
+#: src/app/window.rs:785
+msgid "SVG Images"
+msgstr "Imagens SVG"
+
+#: src/app/window.rs:788
+msgid "PNG Images"
+msgstr "Imagens PNG"
+
+#: src/app/window/document.rs:59
+msgid "Could not open the file"
+msgstr "Não foi possível abrir o ficheiro"
+
+#: src/app/window/document.rs:74
+msgid "The file has no Mermaid diagrams"
+msgstr "O ficheiro não tem diagramas Mermaid"
+
+#: src/app/window/document.rs:101
+#, rust-format
+msgid "Line {}"
+msgstr "Linha {}"
+
+#: src/app/window/document.rs:109
+msgid "Choose a Diagram"
+msgstr "Escolher um diagrama"
+
+#: src/app/window/document.rs:110
+msgid "The file has several Mermaid diagrams."
+msgstr "O ficheiro tem vários diagramas Mermaid."
+
+#: src/app/window/document.rs:113 src/app/window/document.rs:248
+#: src/app/window/document.rs:270
+msgid "_Cancel"
+msgstr "_Cancelar"
+
+#: src/app/window/document.rs:146
+msgid "Open Diagram"
+msgstr "Abrir diagrama"
+
+#: src/app/window/document.rs:177
+msgid "Save Diagram"
+msgstr "Guardar diagrama"
+
+#: src/app/window/document.rs:234
+msgid "Could not save the file"
+msgstr "Não foi possível guardar o ficheiro"
+
+#: src/app/window/document.rs:242
+msgid "Overwrite Changed File?"
+msgstr "Substituir o ficheiro alterado?"
+
+#: src/app/window/document.rs:244
+msgid ""
+"The file changed on disk since it was opened. To keep both versions, cancel "
+"and use Save As."
+msgstr "O ficheiro foi alterado no disco desde que foi aberto. Para manter as duas versões, cancele e use Guardar como."
+
+#: src/app/window/document.rs:249
+msgid "_Overwrite"
+msgstr "_Substituir"
+
+#: src/app/window/document.rs:264
+msgid "Save Changes?"
+msgstr "Guardar alterações?"
+
+#: src/app/window/document.rs:266
+msgid ""
+"The diagram has unsaved changes. Changes which are not saved will be "
+"permanently lost."
+msgstr "O diagrama tem alterações por guardar. As alterações não guardadas serão perdidas definitivamente."
+
+#: src/app/window/document.rs:271 src/app/window/document.rs:339
+msgid "_Discard"
+msgstr "_Descartar"
+
+#: src/app/window/document.rs:272
+msgid "_Save"
+msgstr "_Guardar"
+
+#: src/app/window/document.rs:335
+msgid "Restore Unsaved Diagram?"
+msgstr "Restaurar o diagrama não guardado?"
+
+#: src/app/window/document.rs:336
+msgid "Reefgraph closed before this diagram was saved."
+msgstr "O Reefgraph fechou antes de este diagrama ser guardado."
+
+#: src/app/window/document.rs:340
+msgid "_Restore"
+msgstr "_Restaurar"
+
+#: src/app/window/document.rs:394
+msgid "Untitled Diagram"
+msgstr "Diagrama sem título"
+
+#: src/app/window/document.rs:448
+msgid "Mermaid Diagrams"
+msgstr "Diagramas Mermaid"
+
+#: src/app/window/document.rs:452
+msgid "Markdown Documents"
+msgstr "Documentos Markdown"
+
+#: src/app/window/document.rs:456
+msgid "All Files"
+msgstr "Todos os ficheiros"
