@@ -88,7 +88,7 @@ jobs:
     runs-on: ubuntu-latest
     needs: [lint, test]
     container:
-      image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-51@sha256:c9ef2bd7f2458a5c9066ad991017f3b7545f8ba6cffdac262f0785f952ff682f
+      image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-51@sha256:c331a69a6e446b203036f4e160137d39fbfb56a22434ade86b8b2e795e1330b7
       # The host paths are mounted so the first step can delete them: the SDK
       # runtime, extensions and cargo target do not fit in the runner's free disk.
       options: >-
@@ -144,7 +144,7 @@ jobs:
       id-token: write
       attestations: write
     container:
-      image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-51@sha256:c9ef2bd7f2458a5c9066ad991017f3b7545f8ba6cffdac262f0785f952ff682f
+      image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-51@sha256:c331a69a6e446b203036f4e160137d39fbfb56a22434ade86b8b2e795e1330b7
       # The host paths are mounted so the first step can delete them: the SDK
       # runtime, extensions and cargo target do not fit in the runner's free disk.
       options: >-
