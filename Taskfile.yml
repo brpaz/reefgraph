@@ -1,6 +1,8 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
 version: "3"
 vars:
   BUILD_DIR: _build
+  RELEASE_BUILD_DIR: _build-release
   INSTALL_DIR: _install
   FLATPAK_MANIFEST: build-aux/dev.brunopaz.Reefgraph.Devel.json
   APP_ID: "dev.brunopaz.Reefgraph.Devel"
@@ -14,9 +16,11 @@ tasks:
       - test -d {{.BUILD_DIR}}
 
   setup:release:
-    desc: Configure the Meson build directory (release profile)
+    desc: Configure the release Meson build directory
     cmds:
-      - meson setup {{.BUILD_DIR}} --prefix=/usr
+      - meson setup {{.RELEASE_BUILD_DIR}} --prefix=/usr
+    status:
+      - test -d {{.RELEASE_BUILD_DIR}}
 
   build:
     desc: Build the project with Meson (development)
@@ -28,7 +32,7 @@ tasks:
     desc: Build the project in release mode
     deps: [setup:release]
     cmds:
-      - meson compile -C {{.BUILD_DIR}}
+      - meson compile -C {{.RELEASE_BUILD_DIR}}
 
   run:
     desc: Build and run the application
@@ -56,6 +60,14 @@ tasks:
     desc: Check Rust formatting without modifying files
     cmds:
       - cargo fmt --all -- --check
+
+  ci:
+    desc: Run the checks that CI runs
+    cmds:
+      - task: fmt:check
+      - task: clippy
+      - task: test
+      - task: deny
 
   clippy:
     desc: Run Clippy lints
@@ -90,20 +102,31 @@ tasks:
       - ninja -C {{.BUILD_DIR}} reefgraph-update-po
 
   install:
-    desc: Install the application (requires sudo or appropriate prefix)
+    desc: Install the development build (requires sudo or appropriate prefix)
     deps: [build]
     cmds:
       - meson install -C {{.BUILD_DIR}}
 
   uninstall:
-    desc: Uninstall the application
+    desc: Uninstall the development build
     cmds:
       - ninja -C {{.BUILD_DIR}} uninstall
 
-  clean:
-    desc: Remove the Meson build directory
+  install:release:
+    desc: Install the release build (requires sudo or appropriate prefix). Both builds install the same binary, so uninstall the other first.
+    deps: [build:release]
     cmds:
-      - rm -rf {{.BUILD_DIR}}
+      - meson install -C {{.RELEASE_BUILD_DIR}}
+
+  uninstall:release:
+    desc: Uninstall the release build
+    cmds:
+      - ninja -C {{.RELEASE_BUILD_DIR}} uninstall
+
+  clean:
+    desc: Remove the Meson build directories
+    cmds:
+      - rm -rf {{.BUILD_DIR}} {{.RELEASE_BUILD_DIR}}
 
   clean:cargo:
     desc: Clean Cargo build artifacts
@@ -125,9 +148,14 @@ tasks:
     cmds:
       - flatpak install --user -y flathub org.gnome.Sdk//51 org.gnome.Platform//51 org.freedesktop.Sdk.Extension.rust-stable//26.08 org.freedesktop.Sdk.Extension.llvm22//26.08
 
+  flatpak:sources:
+    desc: List the crates of Cargo.lock for the offline Flatpak build
+    cmds:
+      - build-aux/cargo-sources.sh
+
   flatpak:build:
     desc: Build the Flatpak bundle (development)
-    deps: [flatpak:deps]
+    deps: [flatpak:deps, flatpak:sources]
     cmds:
       - flatpak-builder
         --force-clean
@@ -138,7 +166,7 @@ tasks:
 
   flatpak:install:
     desc: Build and install the Flatpak locally for the current user
-    deps: [flatpak:deps]
+    deps: [flatpak:deps, flatpak:sources]
     cmds:
       - flatpak-builder
         --force-clean
@@ -164,26 +192,18 @@ tasks:
     cmds:
       - rm -rf flatpak-build flatpak-build-prod repo {{.APP_ID}}.flatpak {{.APP_ID_PROD}}.flatpak
 
-  dist:
-    desc: Create a release tarball (vendors Cargo dependencies)
-    deps: [setup]
-    cmds:
-      - meson dist -C {{.BUILD_DIR}}
-
   package:deb:
     desc: Build and package a .deb from a release build (requires nfpm on $PATH)
-    deps: [setup:release]
+    deps: [build:release]
     cmds:
-      - meson compile -C {{.BUILD_DIR}}
       - rm -rf {{.INSTALL_DIR}}
-      - DESTDIR=$PWD/{{.INSTALL_DIR}} meson install -C {{.BUILD_DIR}}
+      - DESTDIR=$PWD/{{.INSTALL_DIR}} meson install -C {{.RELEASE_BUILD_DIR}}
       - VERSION=$(cat VERSION) nfpm package --config nfpm.yaml --packager deb --target .
 
   package:rpm:
     desc: Build and package a .rpm from a release build (requires nfpm on $PATH)
-    deps: [setup:release]
+    deps: [build:release]
     cmds:
-      - meson compile -C {{.BUILD_DIR}}
       - rm -rf {{.INSTALL_DIR}}
-      - DESTDIR=$PWD/{{.INSTALL_DIR}} meson install -C {{.BUILD_DIR}}
+      - DESTDIR=$PWD/{{.INSTALL_DIR}} meson install -C {{.RELEASE_BUILD_DIR}}
       - VERSION=$(cat VERSION) nfpm package --config nfpm.yaml --packager rpm --target .

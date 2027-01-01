@@ -9,7 +9,9 @@ src/
 ├── main.rs              # i18n, resource loading, application start
 ├── app/                 # Application shell
 │   ├── application.rs   # AdwApplication: actions, accelerators, about dialog, file open from CLI
-│   ├── window.rs        # Main window: picks the editor for the diagram type, source <-> canvas sync, file I/O
+│   ├── window.rs        # Main window: picks the editor for the diagram type, source <-> canvas sync, export
+│   ├── window/document.rs # Open, save, unsaved changes and recovery
+│   ├── recovery.rs      # Snapshot of the unsaved document on disk
 │   ├── new_diagram.rs   # New Diagram dialog: one tile per DiagramKind with a rendered sample preview
 │   ├── palette.rs       # ReefgraphPalette: tiles supplied by the active editor
 │   ├── export.rs        # SVG/PNG export: Exportable trait, Scene, render to a Cairo surface
@@ -166,6 +168,10 @@ Files are plain Mermaid, or Markdown documents (`.md`, `.markdown`) with a diagr
 - Mindmaps: every shape is supported. Node text is kept as written; text typed in the editor that contains delimiters is quoted, and line breaks become `<br/>`. Indentation is rewritten as two spaces per level; when reading, a tab counts as four columns. `::icon(…)`, `:::class` and comment lines stay attached to the node above them. Node text spanning several lines is rejected with a parse error.
 - Sequence diagrams: layout follows participant and statement order, so no positions are stored. Participants are always declared explicitly when serializing. `links`, `link`, `properties`, `details` and comments are kept verbatim. `box`, `create` and `destroy` are rejected with a parse error.
 
+While the document has unsaved changes, a recovery snapshot (source, file URI, Markdown block line and file version) is written to `$XDG_DATA_HOME/<app id>/recovery`. It is removed on save, on opening another document and on close, so finding one at startup means the previous session did not end cleanly, and the window offers to restore it.
+
+Saving over the opened file passes GIO the version that was read, and asks before overwriting when the file changed since.
+
 ## Decisions
 
 - [ADR 0001: Native canvas with own Mermaid parser](adr/0001-native-canvas-with-own-mermaid-parser.md)
@@ -174,3 +180,5 @@ Files are plain Mermaid, or Markdown documents (`.md`, `.markdown`) with a diagr
 - [ADR 0004: Export images by replaying the canvas scene](adr/0004-export-by-replaying-the-canvas-scene.md)
 - [ADR 0005: C4 boundaries as derived frames](adr/0005-c4-boundaries-as-derived-frames.md)
 - [ADR 0006: Mindmaps with a derived layout](adr/0006-mindmaps-with-derived-layout.md)
+- [ADR 0007: Use libadwaita and Blueprint for the UI](adr/0007-use-libadwaita-and-blueprint.md)
+- [ADR 0008: Build with Meson around Cargo](adr/0008-build-with-meson-around-cargo.md)

@@ -56,7 +56,7 @@ pub fn draw_class(
 fn direction(from: Point, to: Point) -> Option<(f64, f64)> {
     let (dx, dy) = (to.x - from.x, to.y - from.y);
     let len = dx.hypot(dy);
-    (len > 0.0).then(|| (dx / len, dy / len))
+    (len > 0.0).then_some((dx / len, dy / len))
 }
 
 /// How far a head reaches back along the line, so the line stops at it.

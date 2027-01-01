@@ -1,0 +1,23 @@
+- name: bug
+  color: 'd73a4a'
+  description: Something does not work
+
+- name: enhancement
+  color: '84b6eb'
+  description: A change or a new capability
+
+- name: dependencies
+  color: '0366d6'
+  description: Dependency updates
+
+- name: security
+  color: 'ee0701'
+  description: Security related
+
+- name: 'area/ci'
+  color: 'c2e0c6'
+  description: Workflows and automation
+
+- name: 'area/docs'
+  color: 'c2e0c6'
+  description: Documentation

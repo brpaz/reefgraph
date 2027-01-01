@@ -26,13 +26,15 @@ contents:
 overrides:
   deb:
     depends:
-      - libgtk-4-1
-      - libglib2.0-0
+      # the glibc of the image that builds the package
+      - libc6 (>= 2.43)
+      - libgtk-4-1 (>= 4.20)
       - libadwaita-1-0 (>= 1.8)
       - libgtksourceview-5-0
+      - libglib2.0-0
   rpm:
     depends:
-      - gtk4
-      - glib2
+      - gtk4 >= 4.20
       - libadwaita >= 1.8
       - gtksourceview5
+      - glib2
