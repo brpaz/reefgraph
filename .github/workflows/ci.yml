@@ -152,7 +152,7 @@ jobs:
       - name: Write checksum
         run: sha256sum "${{ steps.version.outputs.bundle }}" > "${{ steps.version.outputs.bundle }}.sha256"
 
-      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
         with:
           subject-path: ${{ steps.version.outputs.bundle }}
 
@@ -205,7 +205,7 @@ jobs:
       - name: Write checksum
         run: sha256sum *.deb > "$(echo *.deb).sha256"
 
-      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
         with:
           subject-path: "*.deb"
 
@@ -255,7 +255,7 @@ jobs:
       - name: Write checksum
         run: sha256sum *.rpm > "$(echo *.rpm).sha256"
 
-      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
         with:
           subject-path: "*.rpm"
 
