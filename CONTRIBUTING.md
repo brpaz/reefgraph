@@ -39,13 +39,6 @@ direnv allow
 
 The shell provides the tools and installs the Git hooks. Without direnv, open it with `devenv shell`.
 
-### Alternatives
-
-If you cannot install devenv, use the dev container, which runs the same environment:
-
-- [GitHub Codespaces](https://codespaces.new/brpaz/reefgraph)
-- [DevPod](https://github.com/skevetter/devpod): `devpod up https://github.com/brpaz/reefgraph`
-
 ## Commands
 
 | Task | Description |
