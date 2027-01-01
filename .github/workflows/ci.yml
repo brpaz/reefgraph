@@ -242,7 +242,7 @@ jobs:
           echo -n "${RELEASE_TAG#v}" > VERSION
           python3 build-aux/add-release.py "$RELEASE_TAG"
 
-      - uses: ./.github/actions/setup-nfpm
+      - uses: brpaz/actions/setup-nfpm@6b518d0e618fc5e18c8e4d7ea5f920b21afa84bb # v1.0.0
 
       - name: Build and install into a staging root
         run: |
@@ -302,7 +302,7 @@ jobs:
           echo -n "${RELEASE_TAG#v}" > VERSION
           python3 build-aux/add-release.py "$RELEASE_TAG"
 
-      - uses: ./.github/actions/setup-nfpm
+      - uses: brpaz/actions/setup-nfpm@6b518d0e618fc5e18c8e4d7ea5f920b21afa84bb # v1.0.0
 
       - name: Build and install into a staging root
         run: |

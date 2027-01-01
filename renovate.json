@@ -36,17 +36,6 @@
     },
     {
       "customType": "regex",
-      "description": "nfpm with the checksum of its release asset",
-      "managerFilePatterns": [
-        "/^\\.github\\/actions\\/setup-nfpm\\/action\\.yml$/"
-      ],
-      "matchStrings": [
-        "# renovate-asset: depName=(?<depName>\\S+)\\s+NFPM_VERSION: (?<currentValue>\\S+)\\s+NFPM_SHA256: (?<currentDigest>[0-9a-f]{64})"
-      ],
-      "datasourceTemplate": "github-release-attachments"
-    },
-    {
-      "customType": "regex",
       "description": "Generator of the Flatpak crate sources",
       "managerFilePatterns": [
         "/^build-aux\\/cargo-sources\\.sh$/"
