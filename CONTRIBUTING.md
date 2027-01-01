@@ -50,7 +50,6 @@ The shell provides the tools and installs the Git hooks. Without direnv, open it
 | `task update-po` | Update the translation files |
 | `task flatpak:install` | Build and install the development Flatpak |
 | `task package:deb`, `task package:rpm` | Build a native package with [nfpm](https://nfpm.goreleaser.com/) |
-| `task dist` | Create a source tarball with vendored dependencies. |
 
 `task --list` shows the tasks.
 

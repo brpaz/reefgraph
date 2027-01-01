@@ -192,12 +192,6 @@ tasks:
     cmds:
       - rm -rf flatpak-build flatpak-build-prod repo {{.APP_ID}}.flatpak {{.APP_ID_PROD}}.flatpak
 
-  dist:
-    desc: Create a release tarball (vendors Cargo dependencies)
-    deps: [setup]
-    cmds:
-      - meson dist -C {{.BUILD_DIR}}
-
   package:deb:
     desc: Build and package a .deb from a release build (requires nfpm on $PATH)
     deps: [build:release]
