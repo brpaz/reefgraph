@@ -227,4 +227,40 @@ mod tests {
             assert_eq!(parse(kind.sample()).unwrap().kind(), kind);
         }
     }
+
+    fn serialize(diagram: &Diagram) -> String {
+        match diagram {
+            Diagram::Flowchart(d) => flowchart::serialize(d),
+            Diagram::Sequence(d) => sequence::serialize(d),
+            Diagram::State(d) => state::serialize(d),
+            Diagram::UseCase(d) => usecase::serialize(d),
+            Diagram::Erd(d) => erd::serialize(d),
+            Diagram::Class(d) => class::serialize(d),
+            Diagram::C4(d) => c4::serialize(d),
+            Diagram::Mindmap(d) => mindmap::serialize(d),
+        }
+    }
+
+    /// Hand-written input in forms the serializers do not produce: what is
+    /// saved must read back as the same diagram.
+    #[test]
+    fn saved_source_reads_back_as_the_same_diagram() {
+        let sources = [
+            "flowchart TD\r\n  A[\"Olá (mundo)\"] -->|\"a | b\"| B{ü?}\r\n  %% note\r\n",
+            "graph LR; A-->B; B-.->C; C==>A",
+            "flowchart TD\n A & B --> C & D\n E[\"line<br/>break\"] --- E",
+            "sequenceDiagram\n participant A as Ana; participant B\n A->>B: 50% done\n loop\n  B-->>A: ok: yes\n end",
+            "stateDiagram\n state \"Long name\" as s1\n s1 --> s1 : again: now\n [*] --> s1",
+            "classDiagram-v2\n class A~T~\n A : +List~int~ items\n A \"0..*\" <--> \"1\" B : has: many\n <<interface>> B",
+            "erDiagram\n \"Order Line\" }|..|| PRODUCT : \"\"\n PRODUCT { varchar(255) name \"with, comma\" }",
+            "usecase-beta\n actor A\n U(\"Do (it)\")\n A --> U\n systemBoundary S\n  V\n end",
+            "mindmap\n\troot((Raiz))\n\t\tção\n\t\t\t[\"a [b] c\"]\n",
+            "C4Context\n Person(a, \"Ana, admin\", \"says 'hi'\")\n System(b, \"B\")\n Rel(a, b, \"uses (daily)\")",
+        ];
+        for source in sources {
+            let diagram = parse(source).unwrap();
+            let saved = serialize(&diagram);
+            assert_eq!(parse(&saved), Ok(diagram), "{source:?} saved as {saved:?}");
+        }
+    }
 }
